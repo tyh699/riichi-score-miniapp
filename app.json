@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/calc/calc",
+    "pages/history/history"
+  ],
+  "window": {
+    "navigationBarTitleText": "立直麻将算番符",
+    "navigationBarBackgroundColor": "#17304a",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f7fb",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

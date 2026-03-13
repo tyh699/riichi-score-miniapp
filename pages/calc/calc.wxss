@@ -1,0 +1,141 @@
+button {
+  line-height: 1.7;
+}
+
+switch {
+  transform: scale(0.9);
+}
+
+.tile-group-title {
+  margin-top: 18rpx;
+  font-weight: 600;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.tile-card {
+  background: #f7faff;
+  border-radius: 16rpx;
+  padding: 10rpx;
+  border: 2rpx solid transparent;
+}
+
+.tile-card-win {
+  border-color: #1a66d9;
+  background: #eef5ff;
+}
+
+.tile-card-main {
+  text-align: center;
+  padding: 8rpx 6rpx 12rpx;
+}
+
+.tile-card-label {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.tile-card-count {
+  margin-top: 6rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a66d9;
+}
+
+.tile-card-actions {
+  display: flex;
+  gap: 8rpx;
+}
+
+.tile-action-btn {
+  flex: 1;
+  padding-left: 0;
+  padding-right: 0;
+  font-size: 22rpx;
+}
+
+.tile-image {
+  width: 74rpx;
+  height: 104rpx;
+  display: block;
+  margin: 0 auto;
+}
+
+.tile-image-mini {
+  width: 58rpx;
+  height: 80rpx;
+  margin: 0;
+}
+
+.picker-tile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 8rpx 12rpx;
+  background: #ebf2fb;
+  border-radius: 20rpx;
+}
+
+.picker-tile-text {
+  font-size: 24rpx;
+  color: #17304a;
+}
+
+.quick-win-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10rpx;
+}
+
+.quick-win-card {
+  background: #f6f9ff;
+  border: 2rpx solid #dbe6f6;
+  border-radius: 14rpx;
+  padding: 10rpx 6rpx;
+  text-align: center;
+}
+
+.quick-win-card-active {
+  border-color: #1a66d9;
+  background: #eef5ff;
+  box-shadow: 0 8rpx 20rpx rgba(26, 102, 217, 0.12);
+}
+
+.quick-win-text {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #475569;
+}
+
+.red-dora-card {
+  width: 116rpx;
+  padding: 10rpx 8rpx;
+  border-radius: 14rpx;
+  border: 2rpx solid #dbe6f6;
+  background: #fff7f7;
+  text-align: center;
+}
+
+.red-dora-card-active {
+  border-color: #dc2626;
+  background: #fff1f2;
+  box-shadow: 0 8rpx 20rpx rgba(220, 38, 38, 0.12);
+}
+
+.red-dora-card-disabled {
+  opacity: 0.45;
+}
+
+.red-dora-text {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #7f1d1d;
+  font-weight: 700;
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="112" viewBox="0 0 80 112">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf6"/>
+      <stop offset="100%" stop-color="#efdfb8"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.9)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="72" height="104" rx="12" fill="#d8bf86" opacity="0.45"/>
+  <rect x="6" y="2" width="68" height="104" rx="12" fill="url(#bg)" stroke="#ceb57f" stroke-width="2"/>
+  <rect x="12" y="10" width="56" height="88" rx="10" fill="#fff9ea" stroke="#e5d6ae" stroke-width="1.5"/>
+  <path d="M14 12h40c-10 10-20 14-32 16H14z" fill="#ffffff" opacity="0.55"/>
+  <text x="40" y="54" text-anchor="middle" font-size="34" font-weight="700" fill="#2563eb" font-family="'Noto Serif SC','Source Han Serif SC',serif">3</text>
+  <text x="40" y="81" text-anchor="middle" font-size="18" font-weight="700" fill="#2563eb" font-family="'Noto Serif SC','Source Han Serif SC',serif">索</text>
+</svg>

@@ -1,0 +1,56 @@
+page {
+  background: #f4f7fb;
+  color: #1f2b3a;
+  font-size: 28rpx;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 18rpx;
+  box-shadow: 0 8rpx 24rpx rgba(23, 48, 74, 0.08);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 8rpx 12rpx;
+  background: #ebf2fb;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+}
+
+.btn-primary {
+  background: #1a66d9;
+  color: #fff;
+}
+
+.btn-danger {
+  background: #d94242;
+  color: #fff;
+}
+
+.btn-ghost {
+  background: #e8eef8;
+  color: #17304a;
+}
+
+.text-muted {
+  color: #64748b;
+}

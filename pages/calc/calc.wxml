@@ -1,0 +1,195 @@
+<view class="container">
+  <view class="card">
+    <view class="card-title">手牌点选（暗手）</view>
+    <view class="text-muted">当前总牌数：{{totalTiles}}。点牌面加 1，点“减 1”回退；第 14 张牌会自动设为和牌。</view>
+    <view class="row" style="margin-top: 12rpx;">
+      <button class="btn-ghost" size="mini" bindtap="onResetTiles">清空暗手</button>
+      <button class="btn-ghost" size="mini" bindtap="onResetAll">清空本局</button>
+      <button class="btn-ghost" size="mini" bindtap="onGotoHistory">查看历史</button>
+    </view>
+
+    <block wx:for="{{tileGroups}}" wx:key="title">
+      <view class="tile-group-title">{{item.title}}</view>
+      <view class="tile-grid">
+        <block wx:for="{{item.indices}}" wx:key="*this">
+          <view class="tile-card {{concealedCounts[item] > 0 && winTile === item ? 'tile-card-win' : ''}}">
+            <view class="tile-card-main" data-tile="{{item}}" bindtap="onIncTile">
+              <image class="tile-image" src="{{tileVisuals[item].image}}" mode="aspectFit" />
+              <view class="tile-card-label">{{tileVisuals[item].shortLabel}}</view>
+              <view class="tile-card-count">{{concealedCounts[item]}}</view>
+            </view>
+            <view class="tile-card-actions">
+              <button size="mini" class="btn-ghost tile-action-btn" data-tile="{{item}}" bindtap="onDecTile" disabled="{{concealedCounts[item] === 0}}">减 1</button>
+              <button size="mini" class="{{winTile === item ? 'btn-primary' : 'btn-ghost'}} tile-action-btn" data-tile="{{item}}" bindtap="onQuickSetWinTile" disabled="{{concealedCounts[item] === 0}}">和牌</button>
+            </view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">副露输入</view>
+    <view class="row">
+      <picker mode="selector" range="{{meldTypeOptions}}" range-key="label" value="{{meldTypeIndex}}" bindchange="onChangeMeldType">
+        <view class="pill">类型：{{meldTypeOptions[meldTypeIndex].label}}</view>
+      </picker>
+      <picker mode="selector" range="{{tileLabels}}" value="{{meldTile}}" bindchange="onChangeMeldTile">
+        <view class="picker-tile-chip">
+          <image class="tile-image tile-image-mini" src="{{tileVisuals[meldTile].image}}" mode="aspectFit" />
+          <view class="picker-tile-text">牌：{{tileLabels[meldTile]}}</view>
+        </view>
+      </picker>
+      <button size="mini" class="btn-primary" bindtap="onAddMeld">添加副露</button>
+    </view>
+
+    <block wx:if="{{melds.length === 0}}">
+      <view class="text-muted" style="margin-top: 10rpx;">暂无副露</view>
+    </block>
+    <block wx:for="{{melds}}" wx:key="index">
+      <view class="row" style="margin-top: 10rpx;">
+        <view class="picker-tile-chip">
+          <image class="tile-image tile-image-mini" src="{{tileVisuals[item.tile].image}}" mode="aspectFit" />
+          <view class="picker-tile-text">{{item.type}} {{tileLabels[item.tile]}}</view>
+        </view>
+        <button size="mini" class="btn-danger" data-index="{{index}}" bindtap="onRemoveMeld">删除</button>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="card-title">和牌条件</view>
+    <view class="row">
+      <view class="picker-tile-chip">
+        <image class="tile-image tile-image-mini" src="{{tileVisuals[winTile].image}}" mode="aspectFit" />
+        <view class="picker-tile-text">和牌：{{tileLabels[winTile] || '未选择'}}</view>
+      </view>
+      <picker mode="selector" range="{{windOptions}}" value="{{roundWindIndex}}" bindchange="onChangeRoundWind">
+        <view class="pill">场风：{{tileLabels[roundWind]}}</view>
+      </picker>
+
+      <picker mode="selector" range="{{windOptions}}" value="{{seatWindIndex}}" bindchange="onChangeSeatWind">
+        <view class="pill">自风：{{tileLabels[seatWind]}}</view>
+      </picker>
+    </view>
+    <view style="margin-top: 12rpx;">
+      <view style="font-weight: 600;">和牌快捷切换</view>
+      <block wx:if="{{quickWinTiles.length === 0}}">
+        <view class="text-muted" style="margin-top: 8rpx;">先录入手牌，再点其中一张设为和牌。</view>
+      </block>
+      <view class="quick-win-grid" style="margin-top: 8rpx;">
+        <block wx:for="{{quickWinTiles}}" wx:key="tile">
+          <view class="quick-win-card {{item.selected ? 'quick-win-card-active' : ''}}" data-tile="{{item.tile}}" bindtap="onQuickSetWinTile">
+            <image class="tile-image tile-image-mini" src="{{tileVisuals[item.tile].image}}" mode="aspectFit" />
+            <view class="quick-win-text">{{tileLabels[item.tile]}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="row" style="margin-top: 12rpx;">
+      <view>自摸</view>
+      <switch checked="{{tsumo}}" bindchange="onSwitchTsumo" />
+      <view>庄家</view>
+      <switch checked="{{isDealer}}" bindchange="onSwitchDealer" />
+      <view>立直</view>
+      <switch checked="{{riichi}}" bindchange="onSwitchRiichi" />
+      <view>一发</view>
+      <switch checked="{{ippatsu}}" bindchange="onSwitchIppatsu" />
+    </view>
+
+    <view class="row" style="margin-top: 12rpx;">
+      <view>赤宝</view>
+      <block wx:for="{{redDoraOptions}}" wx:key="tile">
+        <view
+          class="red-dora-card {{item.selected ? 'red-dora-card-active' : ''}} {{!item.available ? 'red-dora-card-disabled' : ''}}"
+          data-tile="{{item.tile}}"
+          bindtap="onToggleRedDora"
+        >
+          <image class="tile-image tile-image-mini" src="{{tileVisuals[item.tile].redImage}}" mode="aspectFit" />
+          <view class="red-dora-text">{{item.label}}</view>
+        </view>
+      </block>
+    </view>
+    <view class="text-muted" style="margin-top: 8rpx;">三赤规则：用 0m / 0p / 0s 表示红五万、红五筒、红五索，且当前手牌或副露中要实际存在对应的 5。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">宝牌</view>
+    <view class="row">
+      <picker mode="selector" range="{{tileLabels}}" value="{{indicatorTile}}" bindchange="onChangeIndicatorTile">
+        <view class="picker-tile-chip">
+          <image class="tile-image tile-image-mini" src="{{tileVisuals[indicatorTile].image}}" mode="aspectFit" />
+          <view class="picker-tile-text">指示牌：{{tileLabels[indicatorTile]}}</view>
+        </view>
+      </picker>
+      <button size="mini" class="btn-primary" bindtap="onAddDora">加宝牌</button>
+      <button size="mini" class="btn-primary" bindtap="onAddUraDora">加里宝</button>
+    </view>
+
+    <view style="margin-top: 12rpx;">
+      <view style="font-weight: 600;">宝牌指示牌</view>
+      <block wx:if="{{doraIndicators.length === 0}}">
+        <view class="text-muted">暂无</view>
+      </block>
+      <block wx:for="{{doraIndicators}}" wx:key="index">
+        <view class="row" style="margin-top: 8rpx;">
+          <view class="picker-tile-chip">
+            <image class="tile-image tile-image-mini" src="{{tileVisuals[item].image}}" mode="aspectFit" />
+            <view class="picker-tile-text">{{tileLabels[item]}}</view>
+          </view>
+          <button size="mini" class="btn-danger" data-index="{{index}}" bindtap="onRemoveDora">删</button>
+        </view>
+      </block>
+    </view>
+
+    <view style="margin-top: 12rpx;">
+      <view style="font-weight: 600;">里宝指示牌</view>
+      <block wx:if="{{uraDoraIndicators.length === 0}}">
+        <view class="text-muted">暂无</view>
+      </block>
+      <block wx:for="{{uraDoraIndicators}}" wx:key="index">
+        <view class="row" style="margin-top: 8rpx;">
+          <view class="picker-tile-chip">
+            <image class="tile-image tile-image-mini" src="{{tileVisuals[item].image}}" mode="aspectFit" />
+            <view class="picker-tile-text">{{tileLabels[item]}}</view>
+          </view>
+          <button size="mini" class="btn-danger" data-index="{{index}}" bindtap="onRemoveUraDora">删</button>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="card">
+    <button class="btn-primary" bindtap="onCalculate">计算番符与打点</button>
+    <view class="text-muted" style="margin-top: 10rpx;">上次计算：{{lastCalcAt || '暂无'}}</view>
+
+    <block wx:if="{{calcError}}">
+      <view style="margin-top: 12rpx; color: #d94242; font-weight: 600;">{{calcError}}</view>
+    </block>
+
+    <block wx:if="{{calcWarnings.length > 0}}">
+      <view style="margin-top: 10rpx; color: #b45309;">警告：{{calcWarningsText}}</view>
+    </block>
+
+    <block wx:if="{{calcResult}}">
+      <view style="margin-top: 14rpx; font-weight: 700;">结果</view>
+      <view style="margin-top: 8rpx;">番数：{{calcResult.totalHan}} 番</view>
+      <view>符数：{{calcResult.totalFu}} 符</view>
+      <view>打点：{{calcResult.score.text}}</view>
+      <view wx:if="{{calcResult.score.limitName}}">番型：{{calcResult.score.limitName}}</view>
+      <view>基本点：{{calcResult.score.base}}</view>
+      <view>总点：{{calcResult.score.total}}</view>
+
+      <view style="margin-top: 10rpx; font-weight: 600;">役种明细</view>
+      <block wx:for="{{calcResult.yaku}}" wx:key="index">
+        <view>{{item.name}} {{item.han ? ('+' + item.han + '番') : (item.yakuman + '倍役满')}}</view>
+      </block>
+
+      <view style="margin-top: 10rpx; font-weight: 600;">符数明细</view>
+      <block wx:for="{{calcResult.fuDetails}}" wx:key="index">
+        <view>{{item}}</view>
+      </block>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+{
+  "name": "立直麻将打点器",
+  "short_name": "日麻打点器",
+  "description": "日麻番符与打点计算器，支持副露、三赤、宝牌和本地历史记录。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4ecde",
+  "theme_color": "#c77f2f",
+  "icons": [
+    {
+      "src": "./assets/pwa/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

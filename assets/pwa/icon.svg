@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf4dd"/>
+      <stop offset="100%" stop-color="#e7be75"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="100%" stop-color="#edd7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="108" y="54" width="296" height="404" rx="42" fill="#d0a15a" opacity="0.28"/>
+  <rect x="120" y="40" width="272" height="404" rx="42" fill="url(#plate)" stroke="#c59655" stroke-width="8"/>
+  <rect x="146" y="78" width="220" height="328" rx="32" fill="#fff9ea" stroke="#e5d0a4" stroke-width="4"/>
+  <text x="256" y="220" text-anchor="middle" font-size="150" font-weight="700" fill="#a34f15" font-family="'Noto Serif SC','Source Han Serif SC',serif">5</text>
+  <text x="256" y="302" text-anchor="middle" font-size="72" font-weight="700" fill="#a34f15" font-family="'Noto Serif SC','Source Han Serif SC',serif">筒</text>
+  <circle cx="390" cy="114" r="56" fill="#fff0ed" stroke="#d35d2a" stroke-width="10"/>
+  <text x="390" y="132" text-anchor="middle" font-size="74" font-weight="800" fill="#d35d2a" font-family="sans-serif">0</text>
+</svg>

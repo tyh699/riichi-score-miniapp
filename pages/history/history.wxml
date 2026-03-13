@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="card">
+    <view class="row" style="justify-content: space-between;">
+      <view class="card-title" style="margin-bottom: 0;">最近记录</view>
+      <button size="mini" class="btn-danger" bindtap="onClear">清空</button>
+    </view>
+
+    <block wx:if="{{list.length === 0}}">
+      <view class="text-muted" style="margin-top: 10rpx;">暂无历史记录</view>
+    </block>
+
+    <block wx:for="{{list}}" wx:key="id">
+      <view style="margin-top: 12rpx; padding: 14rpx; border-radius: 12rpx; background: #f8fbff;">
+        <view style="font-weight: 600;">{{item.createdAtText}}</view>
+        <view style="margin-top: 6rpx;">{{item.result.score.text}}</view>
+        <view>番符：{{item.result.totalHan}} 番 {{item.result.totalFu}} 符</view>
+        <view class="row" style="margin-top: 8rpx;">
+          <button size="mini" class="btn-primary" data-index="{{index}}" bindtap="onSelect">回填到计算器</button>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
